@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplikasi web untuk menggabungkan data nilai ujian praktik dari beberapa file Excel menjadi satu rekapitulasi master.">
+  <title>Rekap Nilai Ujian Praktik</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- Navigation -->
+    <nav class="app-nav" id="app-nav">
+      <a href="index.html" class="nav-item">✏️ Ujian Tulis</a>
+      <a href="praktik.html" class="nav-item active">🔬 Ujian Praktik</a>
+    </nav>
+
+    <!-- Header -->
+    <header class="app-header" id="app-header">
+      <span class="logo-icon">🔬</span>
+      <h1>Rekap Nilai Ujian Praktik</h1>
+      <p>Upload file Excel nilai praktik per mata pelajaran. Data akan digabungkan berdasarkan <b>NAMA SISWA</b>.</p>
+    </header>
+
+    <!-- Upload Section -->
+    <section class="upload-section" id="upload-section">
+      <div class="dropzone" id="dropzone">
+        <span class="upload-icon">📂</span>
+        <h3>Drag & drop file Excel Praktik di sini</h3>
+        <p>atau <span class="browse-link">klik untuk memilih file</span></p>
+        <p>Format: .xlsx, .xls — Upload beberapa file sekaligus</p>
+      </div>
+      <input type="file" id="file-input" multiple accept=".xlsx,.xls">
+    </section>
+
+    <!-- File List -->
+    <section class="file-list-section hidden" id="file-list-section">
+      <div class="section-header">
+        <h2>📁 File Terupload <span class="badge" id="file-count">0</span></h2>
+      </div>
+      <div class="file-list" id="file-list"></div>
+    </section>
+
+    <!-- Action Bar -->
+    <div class="action-bar hidden" id="action-bar">
+      <button class="btn btn-primary" id="btn-process" disabled>
+        ⚡ Proses & Gabungkan
+      </button>
+      <button class="btn btn-success" id="btn-download" disabled>
+        📥 Download Excel
+      </button>
+      <button class="btn btn-ghost" id="btn-clear">
+        🗑️ Hapus Semua
+      </button>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar hidden" id="stats-bar">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-students">0</div>
+        <div class="stat-label">Total Siswa</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-subjects">0</div>
+        <div class="stat-label">Mata Pelajaran</div>
+      </div>
+    </div>
+
+    <!-- Preview Table -->
+    <section class="preview-section hidden" id="preview-section">
+      <div class="section-header">
+        <h2>📊 Preview Rekapitulasi Praktik</h2>
+      </div>
+      <div class="table-wrapper">
+        <div class="table-scroll" id="preview-table"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- SheetJS Library -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+  <!-- App Scripts -->
+  <script src="js/parser-praktik.js"></script>
+  <script src="js/merger-praktik.js"></script>
+  <script src="js/app-praktik.js"></script>
+
+</body>
+</html>
